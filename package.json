@@ -1,0 +1,24 @@
+{
+  "name": "prasanth-devops-portfolio-cicd",
+  "version": "1.0.0",
+  "description": "Production-style DevOps portfolio app with Docker, GitHub Actions, tests, DockerHub publishing, and deployment automation.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "docker:build": "docker build -t prasanth-devops-portfolio:local .",
+    "docker:run": "docker run --rm -p 3000:3000 prasanth-devops-portfolio:local"
+  },
+  "keywords": [
+    "devops",
+    "ci-cd",
+    "docker",
+    "github-actions",
+    "portfolio"
+  ],
+  "author": "Nanneboina Prasanth",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
