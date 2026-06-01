@@ -88,17 +88,36 @@ docker compose up --build
 
 ## GitHub Actions Secrets
 
-Add these repository secrets before enabling the full pipeline:
+The CI job runs automatically on every push and pull request. DockerHub publishing and server deployment are disabled by default so the pipeline can pass before you connect external accounts.
+
+To enable DockerHub publishing, add this repository variable:
+
+```text
+ENABLE_DOCKERHUB_PUBLISH=true
+```
+
+Then add these repository secrets:
 
 ```text
 DOCKERHUB_USERNAME
 DOCKERHUB_TOKEN
+```
+
+To enable server deployment, add this repository variable:
+
+```text
+ENABLE_SERVER_DEPLOY=true
+```
+
+Then add these repository secrets:
+
+```text
 SERVER_HOST
 SERVER_USER
 SERVER_SSH_KEY
 ```
 
-The pipeline will still run tests and Docker build checks for pull requests. DockerHub publishing and deployment run only after pushing to the `main` branch.
+The pipeline will still run tests and Docker build checks for pull requests. DockerHub publishing and deployment run only after pushing to the `main` branch and enabling the matching repository variables.
 
 ## Deployment Target
 

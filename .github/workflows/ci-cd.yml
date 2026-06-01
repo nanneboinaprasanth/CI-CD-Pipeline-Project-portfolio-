@@ -43,7 +43,7 @@ jobs:
     name: Publish Docker image
     needs: test
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_DOCKERHUB_PUBLISH == 'true'
 
     steps:
       - name: Checkout source
@@ -68,7 +68,7 @@ jobs:
     name: Deploy to Linux server
     needs: publish
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_SERVER_DEPLOY == 'true'
 
     steps:
       - name: Deploy over SSH
